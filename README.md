@@ -1,0 +1,33 @@
+# Linux Recovery Lab
+
+Hands-on Linux troubleshooting and recovery scenarios, worked through on a real VM and written up with the actual commands and output.
+
+Each scenario follows the same structure: **Symptom → Investigation → Root cause → Fix → Verification → Lessons**. The goal is not only to get the system running again, but to prove it is back to a correct state and to explain how each conclusion was reached.
+
+## Lab setup
+
+| Component | Details |
+|-----------|---------|
+| Hypervisor | VMware Workstation on Windows |
+| Target | Ubuntu Server 26.04.1 LTS (LVM, OpenSSH, systemd) |
+| Attacker / tooling box | Kali Linux |
+| Network | VMware NAT (VMnet8) |
+| Safety net | A VM snapshot before every scenario, so each one starts from a known-good state |
+
+Most faults are injected by a script I run **without reading it first**, so the troubleshooting starts from the symptom with no knowledge of the cause, as it would on a real incident.
+
+## Scenarios
+
+| # | Scenario | Area | Key tools |
+|---|----------|------|-----------|
+| 01 | [Fresh server with no network](scenarios/01-no-network-after-install.md) | Networking / hypervisor | `ip a`, netplan, VMware Virtual Network Editor, Windows services |
+| 02 | [Web server down after a config change](scenarios/02-nginx-down-config-syntax.md) | Service recovery | `systemctl`, `journalctl`, `nginx -t` |
+
+## Planned
+
+- [ ] Disk full: service failing because `/` or `/var` is at 100%
+- [ ] Broken permissions on a service's files or directories
+- [ ] Service blocked by a port conflict
+- [ ] Broken `/etc/fstab` entry preventing boot
+- [ ] Lost sudo access / recovery from GRUB
+- [ ] Incident timeline reconstruction from `auth.log` and journald after an attack from the Kali box

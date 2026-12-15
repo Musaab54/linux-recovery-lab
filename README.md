@@ -24,10 +24,11 @@ Most faults are injected by a script I run **without reading it first**, so the 
 | 02 | [Web server down after a config change](scenarios/02-nginx-down-config-syntax.md) | Service recovery | `systemctl`, `journalctl`, `nginx -t` |
 | 03 | [Server can't save files: root filesystem full](scenarios/03-disk-full.md) | Storage / capacity | `df`, `du`, `/proc/*/fd`, `dpkg -S`, `xxd` |
 | 04 | [Site returns 403 while the service is running](scenarios/04-nginx-403-directory-permissions.md) | Permissions | nginx logs, `ps`, `namei -l`, `sudo -u` |
+| 05 | [Unexplained changes: rogue sudo user and root cron job](scenarios/05-unauthorized-user-and-cron-persistence.md) | Forensics / incident response | `journalctl`, `find -newermt`, `stat`, `snap changes`, cron logs |
 
 ## Planned
 
 - [ ] Service blocked by a port conflict
 - [ ] Broken `/etc/fstab` entry preventing boot
 - [ ] Lost sudo access / recovery from GRUB
-- [ ] Incident timeline reconstruction from `auth.log` and journald after an attack from the Kali box
+- [ ] Incident timeline reconstruction after suspicious SSH activity

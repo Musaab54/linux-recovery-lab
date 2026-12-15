@@ -23,6 +23,7 @@ Most faults are injected by a script I run **without reading it first**, so the 
 | 01 | [Fresh server with no network](scenarios/01-no-network-after-install.md) | Networking / hypervisor | `ip a`, netplan, VMware Virtual Network Editor, Windows services |
 | 02 | [Web server down after a config change](scenarios/02-nginx-down-config-syntax.md) | Service recovery | `systemctl`, `journalctl`, `nginx -t` |
 | 03 | [Server can't save files: root filesystem full](scenarios/03-disk-full.md) | Storage / capacity | `df`, `du`, `/proc/*/fd`, `dpkg -S`, `xxd` |
+
 ## Planned
 
 - [ ] Broken permissions on a service's files or directories
